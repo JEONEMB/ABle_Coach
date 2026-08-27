@@ -36,6 +36,16 @@
             <img src="assets/sandwich-camera.png" alt="햄, 치즈, 양상추, 토마토가 올라간 샌드위치" />
             <div class="scan-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             <div class="recognition"><span>✓</span> 빵 · 햄 · 치즈 · 채소 확인</div>
+            <div class="hand-tracking-layer" role="img" aria-label="왼손이 머스타드가 있는 왼쪽 앞 방향으로 이동하는 추적 화면">
+              <div class="tracking-badge"><i></i> 왼손 추적 중</div>
+              <svg class="reach-path" viewBox="0 0 540 350" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M455 310 C390 255 328 205 262 154 S145 87 91 66" />
+                <circle cx="455" cy="310" r="6"/><circle cx="361" cy="232" r="5"/><circle cx="262" cy="154" r="5"/><circle cx="174" cy="99" r="5"/>
+              </svg>
+              <div class="ingredient-target"><span class="target-rings"></span><b>M</b><strong>머스타드</strong><small>목표 재료</small></div>
+              <img class="tracked-hand" src="assets/left-hand-tracking-black.png" alt="" />
+              <div class="distance-chip"><span>↖</span><strong>왼손을 왼쪽 앞으로</strong><small>목표까지 약 42cm</small></div>
+            </div>
           </div>
         </section>
 
@@ -89,6 +99,14 @@
         </section>
       </div>
     </main>
+    <svg class="svg-filters" aria-hidden="true">
+      <defs>
+        <filter id="black-to-alpha" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  .333 .333 .333 0 0" />
+          <feComponentTransfer><feFuncA type="gamma" amplitude="1.55" exponent=".65" offset="0" /></feComponentTransfer>
+        </filter>
+      </defs>
+    </svg>
     <div class="toast" id="toast" role="status"><span>✓</span><p></p></div>
     <script src="app.js"></script>
   </body>

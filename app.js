@@ -88,3 +88,6 @@ $('#complete-step').addEventListener('click', () => {
 
 updateClock();
 setInterval(updateClock, 30000);
+
+const previewMode = new URLSearchParams(location.search).get('mode');
+if (modeContent[previewMode]) $(`.mode-selector button[data-mode="${previewMode}"]`).click();
