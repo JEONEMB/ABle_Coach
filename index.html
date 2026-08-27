@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#182333" />
+    <title>AI Job Coach · 4:3 작업 디스플레이</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="mode-hearing">
+    <main class="display-frame" aria-label="AI Job Coach 작업 안내 디스플레이">
+      <header class="display-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><rect x="5" y="8" width="22" height="18" rx="7"/><path d="M16 8V4M12 4h8"/><circle cx="12" cy="17" r="2"/><circle cx="20" cy="17" r="2"/></svg>
+          </span>
+          <div><strong>AI Job Coach</strong><small><i></i> 작업 안내 중</small></div>
+        </div>
+        <div class="recipe-identity">
+          <span>음식 종류 · 샌드위치</span>
+          <h1>햄 치즈 샌드위치 <em>1개</em></h1>
+        </div>
+        <div class="header-meta">
+          <span>주문 #A-1023</span>
+          <strong id="clock">10:24</strong>
+        </div>
+      </header>
+
+      <div class="display-content">
+        <section class="work-area" aria-labelledby="work-title">
+          <div class="section-title">
+            <div><span>현재 작업</span><h2 id="work-title">재료 올리기</h2></div>
+            <span class="live-badge"><i></i> LIVE</span>
+          </div>
+          <div class="camera-view">
+            <img src="assets/sandwich-camera.png" alt="햄, 치즈, 양상추, 토마토가 올라간 샌드위치" />
+            <div class="scan-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="recognition"><span>✓</span> 빵 · 햄 · 치즈 · 채소 확인</div>
+          </div>
+        </section>
+
+        <section class="recipe-area" aria-labelledby="recipe-title">
+          <div class="recipe-heading">
+            <div><span>햄 치즈 샌드위치</span><h2 id="recipe-title">레시피 단계</h2></div>
+            <div class="progress-number"><strong id="current-step-number">5</strong><span>/ 6</span></div>
+          </div>
+          <div class="progress-bar"><span id="progress-bar"></span></div>
+          <ol class="recipe-steps">
+            <li class="done"><b>1</b><div><strong>빵 준비</strong><small>식빵 2장</small></div><i>✓</i></li>
+            <li class="done"><b>2</b><div><strong>햄 올리기</strong><small>햄 2장</small></div><i>✓</i></li>
+            <li class="done"><b>3</b><div><strong>치즈 올리기</strong><small>치즈 1장</small></div><i>✓</i></li>
+            <li class="done"><b>4</b><div><strong>채소 올리기</strong><small>양상추 · 토마토</small></div><i>✓</i></li>
+            <li class="current error" id="sauce-step"><b>5</b><div><strong>머스타드 뿌리기</strong><small>누락된 재료가 있어요</small></div><i>!</i></li>
+            <li id="packing-step"><b>6</b><div><strong>포장하기</strong><small>다음 단계</small></div><i></i></li>
+          </ol>
+        </section>
+
+        <section class="guidance-zone" aria-labelledby="guide-title">
+          <nav class="mode-selector" aria-label="장애 유형별 안내 선택">
+            <span>안내 방식</span>
+            <button class="active" data-mode="hearing" aria-pressed="true"><b>CC</b><div><strong>청각</strong><small>큰 글자</small></div></button>
+            <button data-mode="visual" aria-pressed="false"><b>◖</b><div><strong>시각</strong><small>음성 안내</small></div></button>
+            <button data-mode="developmental" aria-pressed="false"><b>1·2</b><div><strong>발달</strong><small>쉬운 단계</small></div></button>
+          </nav>
+
+          <div class="guide-message" id="guide-message" role="alert" aria-live="polite">
+            <div class="guide-status"><span id="guide-mode-label">큰 글자 안내</span><i>재료 누락</i></div>
+            <h2 id="guide-title">머스타드를 넣어 주세요</h2>
+            <p id="guide-description">노란색 머스타드 병은 <strong>왼쪽 앞 · 10시 방향</strong>에 있어요.</p>
+            <div class="visual-player" id="visual-player">
+              <button id="play-voice" aria-label="음성 안내 다시 듣기">▶</button>
+              <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div><strong id="voice-state">음성 안내 재생 중</strong><small>“머스타드는 왼쪽 앞, 10시 방향에 있습니다.”</small></div>
+            </div>
+            <div class="easy-guide" id="easy-guide">
+              <div><b>1</b><strong>노란 병을 찾아요</strong></div><span>→</span>
+              <div><b>2</b><strong>병을 들어요</strong></div><span>→</span>
+              <div><b>3</b><strong>한 줄 뿌려요</strong></div>
+            </div>
+          </div>
+
+          <div class="guide-action">
+            <div class="direction-card">
+              <span class="direction-arrow">↖</span><span class="bottle">M</span>
+              <strong>왼쪽 앞</strong><small>10시 방향</small>
+            </div>
+            <button id="complete-step"><span>✓</span> 넣었어요</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div class="toast" id="toast" role="status"><span>✓</span><p></p></div>
+    <script src="app.js"></script>
+  </body>
+</html>
